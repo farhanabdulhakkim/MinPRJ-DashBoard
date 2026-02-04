@@ -1,0 +1,13 @@
+# STRICT VERSION PINNING - Add these specific versions
+typing-extensions==4.8.0  # For PyTorch compatibility
+protobuf==3.20.1          # For MySQL connector compatibility
+Pillow==10.1.0            # For scikit-image compatibility
+
+# Project dependencies
+Flask==2.3.3
+Flask-CORS==4.0.0
+opencv-python==4.8.1.78
+numpy==1.24.3
+scikit-learn==1.3.0
+tensorflow-cpu==2.13.0    # CPU version to avoid GPU conflicts
+matplotlib==3.7.2

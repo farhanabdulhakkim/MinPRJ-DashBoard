@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drone-Based Paddy Off-Type Detection System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>
+                <i class="fas fa-drone"></i>
+                Paddy Field Off-Type Detection System
+            </h1>
+            <p class="subtitle">AI-Powered Drone-Based Crop Health Monitoring Dashboard</p>
+        </header>
+
+        <div class="workflow-container">
+            <h2 class="section-title">
+                <i class="fas fa-project-diagram"></i>
+                System Workflow
+            </h2>
+            <div class="workflow-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Upload Drone Video</h3>
+                    <p>Upload field recording from drone camera (MP4, AVI, MOV)</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Frame Extraction</h3>
+                    <p>Automatically extract frames at 1 FPS using OpenCV</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Model Selection</h3>
+                    <p>Choose between Random Forest or CNN for analysis</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Patch Analysis</h3>
+                    <p>Perform patch-based classification for off-type detection</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <h3>Results & Metrics</h3>
+                    <p>View processed images, health maps, and performance metrics</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="upload-section">
+                <h2 class="section-title">
+                    <i class="fas fa-video"></i>
+                    Video Upload & Processing
+                </h2>
+                
+                <div class="upload-area" id="uploadArea">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h3>Upload Drone Video File</h3>
+                    <p>Drag & drop or click to browse</p>
+                    <p>Supported formats: MP4, AVI, MOV, MKV</p>
+                    <input type="file" id="videoFile" class="file-input" accept=".mp4,.avi,.mov,.mkv">
+                    <button type="button" class="upload-btn" onclick="document.getElementById('videoFile').click()">
+                        <i class="fas fa-folder-open"></i> Browse Files
+                    </button>
+                </div>
+
+                <div id="uploadStatus" class="status-message"></div>
+
+                <div id="videoInfo" style="display: none;">
+                    <h3>Uploaded Video</h3>
+                    <p id="fileName"></p>
+                    <button type="button" class="action-btn" onclick="extractFrames()">
+                        <i class="fas fa-cogs"></i> Extract Frames (1 FPS)
+                    </button>
+                </div>
+
+                <div id="extractionStatus" class="status-message"></div>
+
+                <div id="framesInfo" style="display: none;">
+                    <h3>Extracted Frames</h3>
+                    <p id="framesCount"></p>
+                    <div class="model-selection" id="modelSelection">
+                        <div class="model-card" data-model="random_forest">
+                            <i class="fas fa-tree"></i>
+                            <h3>Random Forest</h3>
+                            <p>Traditional ML Approach</p>
+                        </div>
+                        <div class="model-card" data-model="cnn">
+                            <i class="fas fa-brain"></i>
+                            <h3>CNN</h3>
+                            <p>Deep Learning Approach</p>
+                        </div>
+                    </div>
+                    <button type="button" class="action-btn" onclick="processSelectedFrame()">
+                        <i class="fas fa-play"></i> Run Analysis
+                    </button>
+                </div>
+            </div>
+
+            <div class="processing-section">
+                <h2 class="section-title">
+                    <i class="fas fa-chart-line"></i>
+                    Analysis & Results
+                </h2>
+                
+                <div id="loading" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Processing images...</p>
+                </div>
+
+                <div id="results" style="display: none;">
+                    <div class="image-display">
+                        <div class="image-container">
+                            <h3><i class="fas fa-image"></i> Original Frame</h3>
+                            <img id="originalImage" alt="Original Frame">
+                        </div>
+                        <div class="image-container">
+                            <h3><i class="fas fa-search"></i> Detected Off-Type Areas</h3>
+                            <img id="highlightedImage" alt="Processed Frame">
+                        </div>
+                    </div>
+
+                    <div class="metrics-grid" id="metricsGrid">
+                        <!-- Metrics will be populated here -->
+                    </div>
+
+                    <div class="grid-map-container">
+                        <h3><i class="fas fa-map"></i> Field Health Grid Map</h3>
+                        <p>Color indicates off-type plant density (Red: High, Green: Low)</p>
+                        <div class="grid-map" id="gridMap">
+                            <!-- Grid map will be populated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div id="noResults" class="status-message status-info">
+                    <i class="fas fa-info-circle"></i>
+                    Upload a video and run analysis to see results here.
+                </div>
+            </div>
+        </div>
+
+        <div class="results-section">
+            <h2 class="section-title">
+                <i class="fas fa-chart-bar"></i>
+                Performance Metrics
+            </h2>
+            <div id="performanceMetrics">
+                <!-- Detailed metrics will be shown here -->
+            </div>
+        </div>
+
+        <footer>
+            <p>Drone-Based Paddy Off-Type Detection System &copy; 2024</p>
+            <p>AI-Powered Agricultural Monitoring Solution</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
